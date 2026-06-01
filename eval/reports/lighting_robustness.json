@@ -1,0 +1,61 @@
+{
+  "suite": "lighting-robustness",
+  "n_refs": 400,
+  "results": {
+    "clean": {
+      "raw": {
+        "genuine_mean": 0.5902273058891296,
+        "balanced_acc": 0.9920457393483709
+      },
+      "preproc": {
+        "genuine_mean": 0.5186408162117004,
+        "balanced_acc": 0.9896209273182958
+      },
+      "detect_rate": 1.0
+    },
+    "sunlight": {
+      "raw": {
+        "genuine_mean": 0.4743053913116455,
+        "balanced_acc": 0.9668840301751693
+      },
+      "preproc": {
+        "genuine_mean": 0.446384459733963,
+        "balanced_acc": 0.9643268124280782
+      },
+      "detect_rate": 0.99
+    },
+    "lowlight": {
+      "raw": {
+        "genuine_mean": 0.5323130488395691,
+        "balanced_acc": 0.9933082706766918
+      },
+      "preproc": {
+        "genuine_mean": 0.46706435084342957,
+        "balanced_acc": 0.9923652882205514
+      },
+      "detect_rate": 1.0
+    },
+    "shadow": {
+      "raw": {
+        "genuine_mean": 0.5825581550598145,
+        "balanced_acc": 0.9910526315789474
+      },
+      "preproc": {
+        "genuine_mean": 0.5328837037086487,
+        "balanced_acc": 0.9896961152882205
+      },
+      "detect_rate": 1.0
+    },
+    "glare": {
+      "raw": {
+        "genuine_mean": 0.5916559100151062,
+        "balanced_acc": 0.9944956140350878
+      },
+      "preproc": {
+        "genuine_mean": 0.5186414122581482,
+        "balanced_acc": 0.991265664160401
+      },
+      "detect_rate": 1.0
+    }
+  }
+}

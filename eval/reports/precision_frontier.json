@@ -1,0 +1,44 @@
+{
+  "suite": "precision-frontier",
+  "backbone": "MobileFaceNet (foamliu reference, 128-d) \u2014 NOT the shipped 512-d model",
+  "subset": {
+    "n_identities": 40,
+    "n_images": 154,
+    "n_genuine": 281,
+    "n_impostor": 11363
+  },
+  "rows": {
+    "fp32": {
+      "size_mb": 3.998,
+      "ms_per_embed": 2.173,
+      "lfw_accuracy": 0.9991,
+      "best_threshold": 0.3649,
+      "eer": 0.0243,
+      "genuine_mean": 0.6545,
+      "impostor_mean": 0.0197,
+      "cosine_drift_vs_fp32": 0.0
+    },
+    "fp16": {
+      "size_mb": 2.03,
+      "ms_per_embed": 2.362,
+      "lfw_accuracy": 0.9991,
+      "best_threshold": 0.3651,
+      "eer": 0.0244,
+      "genuine_mean": 0.6545,
+      "impostor_mean": 0.0197,
+      "cosine_drift_vs_fp32": 1e-05
+    },
+    "int8": {
+      "size_mb": 1.151,
+      "ms_per_embed": 21.769,
+      "lfw_accuracy": 0.9983,
+      "best_threshold": 0.4623,
+      "eer": 0.0221,
+      "genuine_mean": 0.658,
+      "impostor_mean": 0.1202,
+      "cosine_drift_vs_fp32": 0.117386
+    }
+  },
+  "shipped_model_note": "Shipped recognizer is 512-d FP16 (6.5MB), LFW 98.7%/EER 1.70% (eval/reports/far_sweep.json). A clean INT8 of the shipped FP16 graph is not reproducible here (ONNX Cast-node limitation in dynamic quant); it requires the original FP32 export and is the documented mobile-NPU option.",
+  "repro": "scripts/quantize_recognizer.py [--fp16] --in .build/weights/MobileFaceNet/weights/MobileFaceNet.onnx --out ..."
+}

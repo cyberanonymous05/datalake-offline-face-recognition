@@ -1,0 +1,17 @@
+datalake-face — NHAI Datalake 3.0
+Copyright 2026 National Highways Authority of India
+
+This product includes software developed by third parties under
+the Apache License, Version 2.0:
+
+  - cryptography
+  - minifasnet_v2
+  - opencv-python-headless
+  - openssl
+  - pynacl
+  - typescript
+  - yunet
+
+Full license texts are in this directory and in each package's
+own LICENSE file. See LICENSES/THIRD_PARTY.md for the complete
+dependency manifest.

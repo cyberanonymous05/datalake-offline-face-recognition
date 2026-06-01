@@ -1,0 +1,32 @@
+{
+  "suite": "pad-controlled-sim",
+  "protocol": "controlled-simulation",
+  "headline": "active-geometric-challenge",
+  "active_challenge": {
+    "static_photo_rejection_rate": 1.0,
+    "n_photo_sequences": 40,
+    "note": "Primary offline anti-spoof (deliverable 1a: blink/turn/smile). Gates on measured yaw_delta>=12deg + blink; a static photo/screen produces ~0 motion and is rejected. Live-accept is conditional on the user performing the prompted gesture (a threshold on measured motion), so it is not measurable on LFW still portraits.",
+    "_diag_live_pass_rate": 0.15
+  },
+  "passive_2d_pad_fallback": {
+    "is_fallback": true,
+    "note": "FALLBACK texture heuristic, used only when trained MiniFASNet weights are absent. Weak against adversarial synthetic attacks (below) \u2014 this is why production loads MiniFASNet (scripts/fetch_models.sh; gated by the celeba-spoof-mini / nhai-pad-field bounds). NOT the system's headline anti-spoof.",
+    "n_bonafide": 600,
+    "print": {
+      "auc": 0.5414,
+      "eer": 0.4675,
+      "apcer_at_bpcer_1pct": 0.9917
+    },
+    "replay": {
+      "auc": 0.3162,
+      "eer": 0.6383,
+      "apcer_at_bpcer_1pct": 0.9983
+    },
+    "combined": {
+      "auc": 0.4288,
+      "eer": 0.5496,
+      "apcer_at_bpcer_1pct": 0.995
+    }
+  },
+  "limitations": "Controlled print/replay simulation on the FALLBACK heuristic; not field spoof capture. The measured active-challenge static-photo rejection is the deliverable-1a anti-spoof. A real passive-PAD number needs MiniFASNet weights (scripts/fetch_models.sh)."
+}

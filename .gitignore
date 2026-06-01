@@ -1,0 +1,23 @@
+# Dependencies / build artifacts — never commit
+node_modules/
+Pods/
+build/
+.cxx/
+DerivedData/
+.gradle/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+
+# Fetched (not vendored): ONNX Runtime prebuilt libraries
+cpp/third_party/
+
+# Test datasets — referenced in docs, not committed (size + licences)
+eval/datasets/
+
+# Signing material
+*.keystore
+*.p12

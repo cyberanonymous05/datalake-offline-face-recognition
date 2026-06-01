@@ -1,0 +1,20 @@
+{
+  "ts": 1779880927,
+  "suite": "lfw-far-sweep",
+  "protocol": "BLUFR-style all-pairs over LFW gallery",
+  "results": {
+    "tar_at_far_1e-02": 0.982395060106418,
+    "thr_at_far_1e-02": 0.1686413288116455,
+    "tar_at_far_1e-03": 0.9795046968403074,
+    "thr_at_far_1e-03": 0.23298625648021698,
+    "tar_at_far_1e-04": 0.9734612100111674,
+    "thr_at_far_1e-04": 0.2995731830596924,
+    "tar_at_far_1e-05": 0.9222229521119358,
+    "thr_at_far_1e-05": 0.40694659948349,
+    "tar_at_far_1e-06": 0.4082638113381068,
+    "thr_at_far_1e-06": 0.6139321327209473,
+    "eer": 0.01697492453852723,
+    "n_genuine": 15223,
+    "n_impostor": 2000000
+  }
+}

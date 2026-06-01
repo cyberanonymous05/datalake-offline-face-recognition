@@ -1,0 +1,152 @@
+{
+  "suite": "indian-bollywood",
+  "protocol": "all-pairs verification",
+  "results": {
+    "n_identities_total": 100,
+    "n_identities_usable": 100,
+    "n_genuine": 20000,
+    "n_impostor": 1000000,
+    "accuracy_best_threshold": 0.9950823529411764,
+    "best_threshold": 0.3321983814239502,
+    "genuine_mean": 0.4408271610736847,
+    "impostor_mean": 0.060579583048820496,
+    "tar_at_far_1e-02": 0.90835,
+    "thr_at_far_1e-02": 0.26345762610435486,
+    "tar_at_far_1e-03": 0.79795,
+    "thr_at_far_1e-03": 0.33750948309898376,
+    "tar_at_far_1e-04": 0.6321,
+    "thr_at_far_1e-04": 0.40550297498703003,
+    "tar_at_far_1e-05": 0.08865,
+    "thr_at_far_1e-05": 0.6086251139640808,
+    "eer": 0.04705
+  },
+  "variants": {
+    "single_image": {
+      "tar": {
+        "1e-3": {
+          "value": 0.79795,
+          "thr": 0.33750948309898376,
+          "resolvable": true
+        },
+        "1e-4": {
+          "value": 0.6321,
+          "thr": 0.40550297498703003,
+          "resolvable": true
+        },
+        "1e-5": {
+          "value": 0.08865,
+          "thr": 0.6086251139640808,
+          "resolvable": true
+        }
+      },
+      "tar_at_far_1e-5": 0.08865,
+      "eer": 0.04705,
+      "n_genuine": 20000,
+      "n_impostor": 1000000,
+      "n_impostor_distinct": 992968,
+      "far_floor": 1.0070817992120591e-06
+    },
+    "snorm": {
+      "tar": {
+        "1e-3": {
+          "value": 0.8476875,
+          "thr": 3.5323314666748047,
+          "resolvable": true
+        },
+        "1e-4": {
+          "value": 0.692875,
+          "thr": 4.445739269256592,
+          "resolvable": true
+        },
+        "1e-5": {
+          "value": 0.1579375,
+          "thr": 7.020209312438965,
+          "resolvable": true
+        }
+      },
+      "tar_at_far_1e-5": 0.1579375,
+      "eer": 0.041627750000000005,
+      "n_genuine": 16000,
+      "n_impostor": 1000000,
+      "n_impostor_distinct": 989432,
+      "far_floor": 1.0106808754922016e-06
+    },
+    "fusion_k3": {
+      "tar": {
+        "1e-3": {
+          "value": 0.9378658262044124,
+          "thr": 0.36994585394859314,
+          "resolvable": true
+        },
+        "1e-4": {
+          "value": 0.8476662164190305,
+          "thr": 0.44459304213523865,
+          "resolvable": true
+        },
+        "1e-5": {
+          "value": 0.47185952273750564,
+          "thr": 0.5731498003005981,
+          "resolvable": false
+        }
+      },
+      "tar_at_far_1e-5": 0.47185952273750564,
+      "eer": 0.02204123660418293,
+      "n_genuine": 6663,
+      "n_impostor": 526377,
+      "n_impostor_distinct": 526377,
+      "far_floor": 1.8997790556958225e-06
+    },
+    "fusion_k5": {
+      "tar": {
+        "1e-3": {
+          "value": 0.9567891742272797,
+          "thr": 0.37587475776672363,
+          "resolvable": true
+        },
+        "1e-4": {
+          "value": 0.9206520067661079,
+          "thr": 0.4311257004737854,
+          "resolvable": true
+        },
+        "1e-5": {
+          "value": 0.2887897893280025,
+          "thr": 0.6641435623168945,
+          "resolvable": false
+        }
+      },
+      "tar_at_far_1e-5": 0.2887897893280025,
+      "eer": 0.02082096481273492,
+      "n_genuine": 6503,
+      "n_impostor": 513737,
+      "n_impostor_distinct": 513737,
+      "far_floor": 1.94652127450427e-06
+    },
+    "fusion_k3_snorm": {
+      "tar": {
+        "1e-3": {
+          "value": 0.9567762269248087,
+          "thr": 3.6725354194641113,
+          "resolvable": true
+        },
+        "1e-4": {
+          "value": 0.9067987393066187,
+          "thr": 4.417086601257324,
+          "resolvable": true
+        },
+        "1e-5": {
+          "value": 0.46420531292210715,
+          "thr": 6.617340564727783,
+          "resolvable": false
+        }
+      },
+      "tar_at_far_1e-5": 0.46420531292210715,
+      "eer": 0.019453737530325223,
+      "n_genuine": 6663,
+      "n_impostor": 526377,
+      "n_impostor_distinct": 526377,
+      "far_floor": 1.8997790556958225e-06
+    }
+  },
+  "limitations": "Bollywood celebrity images, research-only; not field personnel in harsh-sun/low-light -- that data gap remains.",
+  "fusion_resolution_note": "Fusion impostor space is ~526,377 distinct (template,probe) pairs (every cross-identity pair over 80 test identities / ~80 fused templates, enumerated in full -- not sampled with replacement). FAR=1e-5 is below reliable resolution for the fusion protocol (it needs >=10 impostors above the threshold but has <10, so its TAR@1e-5 is a few-sample artifact); fusion is therefore reported at FAR=1e-3/1e-4 (both resolvable) and EER. single_image/snorm pools (~1e6 distinct pairs) resolve 1e-5."
+}

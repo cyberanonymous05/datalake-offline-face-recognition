@@ -1,0 +1,33 @@
+{
+  "suite": "pad-native-minifasnet",
+  "pipeline": "Silent-Face RetinaFace detector + scale crop + MiniFASNetV2(2.7)+V1SE(4.0) softmax-sum ensemble",
+  "bona_fide": {
+    "n": 80,
+    "accepted_live": 63,
+    "bpcer": 0.2125,
+    "seconds": 9.5
+  },
+  "labelled_samples": [
+    {
+      "file": "image_T1.jpg",
+      "label": "live",
+      "pred": "live",
+      "correct": true
+    },
+    {
+      "file": "image_F1.jpg",
+      "label": "spoof",
+      "pred": "spoof",
+      "correct": true
+    },
+    {
+      "file": "image_F2.jpg",
+      "label": "spoof",
+      "pred": "spoof",
+      "correct": true
+    }
+  ],
+  "labelled_samples_correct": 3,
+  "labelled_samples_total": 3,
+  "limitations": "Bona-fide on LFW (large n); only 3 labelled spoof captures on disk, so a full APCER/AUC needs a real spoof dataset (CelebA-Spoof). Integration into the SDK = bundle this detector + crop + ensemble."
+}

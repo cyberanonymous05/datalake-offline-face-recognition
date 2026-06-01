@@ -1,0 +1,16 @@
+{
+  "_comment_lfw": "LFW has 3000 impostor pairs -> smallest resolvable FAR ~3.3e-4. Gate on metrics LFW can actually measure; the 1e-5 target lives on the ijbc-light suite (550k impostor pairs).",
+  "lfw":               { "lfw_accuracy": 0.980, "tar_at_far_1e-3": 0.950, "max_eer": 0.030 },
+  "ijbc-light":        { "tar_at_far_1e-5": 0.950 },
+  "nhai-field":        { "tar_at_far_1e-5": 0.975 },
+  "indfaces": {
+    "min_per_slice_tar_at_far_1e-5": 0.95,
+    "min_pairs_per_slice":           200
+  },
+  "celeba-spoof-mini": { "auc": 0.97, "max_bpcer_at_apcer_1pct": 0.05 },
+  "nhai-pad-field":    { "max_bpcer_at_apcer_1pct": 0.03 },
+  "nhai-3dmask-field": { "max_bpcer_at_apcer_1pct": 0.05 },
+  "runtime/latency":   { "max_median_e2e_ms": 1000 },
+  "runtime/binary-size": { "max_total_mb": 20.0 },
+  "pad-controlled-sim": { "min_static_photo_rejection": 1.0 }
+}

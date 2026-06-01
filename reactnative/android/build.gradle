@@ -1,0 +1,73 @@
+buildscript {
+    ext.kotlin_version = '1.9.24'
+    repositories { google(); mavenCentral() }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.4.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+// Staged build: a first smoke build can disable ONNX to validate the
+// RN + JNI + audit/sync path quickly, then enable it for the recognizer.
+//   ./gradlew assembleDebug                 -> ONNX on  (default)
+//   ./gradlew assembleDebug -PdlfWithOnnx=false  -> ONNX off (no recognizer)
+def dlfWithOnnx = !project.hasProperty('dlfWithOnnx') ||
+                  project.property('dlfWithOnnx').toString().toBoolean()
+
+android {
+    namespace 'in.gov.nhai.datalake_face'
+    compileSdk 34
+    defaultConfig {
+        minSdk 26              // Android 8.0+ — matches rule §4 (HW req)
+        targetSdk 34
+        externalNativeBuild {
+            cmake {
+                cppFlags '-O3 -fvisibility=hidden -ffunction-sections -fdata-sections'
+                // c++_shared STL: required for Prefab compatibility with
+                // React Android + onnxruntime-android (both ship c++_shared).
+                // onnxruntime-android exposes headers + .so via Prefab;
+                // CMakeLists does find_package(onnxruntime) on Android.
+                if (dlfWithOnnx) {
+                    arguments '-DANDROID_STL=c++_shared', '-DDLF_ORT_NNAPI=ON'
+                } else {
+                    arguments '-DANDROID_STL=c++_shared'
+                }
+            }
+        }
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+    }
+    // Prefab not needed: we link onnxruntime's .so directly from the
+    // vendored AAR (cpp/third_party/onnxruntime-android). The Gradle
+    // dependency below still packages libonnxruntime.so into the APK.
+    buildFeatures { prefab false }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    externalNativeBuild {
+        cmake {
+            // The package is symlinked into node_modules, so a plain
+            // '../../cpp' resolves lexically to the wrong path. Canonicalize
+            // to follow the symlink to the repo's real cpp/ tree.
+            path file("${projectDir}/../../cpp/CMakeLists.txt").canonicalPath
+            version '3.22.1'
+        }
+    }
+    packagingOptions {
+        jniLibs { useLegacyPackaging false }   // uncompressed → faster load
+    }
+}
+
+repositories { google(); mavenCentral() }
+dependencies {
+    implementation "com.facebook.react:react-android"
+    implementation "androidx.security:security-crypto:1.1.0-alpha06"   // Keystore-backed file IO
+    // ONNX Runtime Mobile (MIT) — face recognizer inference + NNAPI EP.
+    if (dlfWithOnnx) {
+        implementation "com.microsoft.onnxruntime:onnxruntime-android:1.20.0"
+    }
+}

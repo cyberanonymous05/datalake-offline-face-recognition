@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="in.gov.nhai.datalake_face">
+    <!-- No INTERNET permission requested here: the SDK is 100% offline.
+         The host Datalake 3.0 app holds INTERNET for its own use; the
+         SDK does not consume it. -->
+</manifest>

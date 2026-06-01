@@ -1,0 +1,72 @@
+{
+  "ts": 1779873939,
+  "total_mb": 11.086943244934082,
+  "budget_mb": 20.0,
+  "over_budget": false,
+  "any_per_bucket_over_cap": false,
+  "rows": [
+    {
+      "bucket": "Recognizer (INT8 ONNX)",
+      "size_mb": 3.3516693115234375,
+      "source": "models/mobilefacenet.onnx",
+      "status": "OK",
+      "cap_mb": 12.0
+    },
+    {
+      "bucket": "2D PAD",
+      "size_mb": 2.0,
+      "source": "models/minifasnet_v2.onnx (MISSING \u2014 counting as 2.0 MB placeholder)",
+      "status": "MISSING",
+      "cap_mb": 2.0
+    },
+    {
+      "bucket": "3D PAD",
+      "size_mb": 1.5,
+      "source": "models/cdcn_tiny.onnx (MISSING \u2014 counting as 1.5 MB placeholder)",
+      "status": "MISSING",
+      "cap_mb": 1.5
+    },
+    {
+      "bucket": "Detector",
+      "size_mb": 0.22181415557861328,
+      "source": "models/face_detection_yunet_2023mar.onnx",
+      "status": "OK",
+      "cap_mb": 0.5
+    },
+    {
+      "bucket": "C++ core .a (per ABI)",
+      "size_mb": 0.41345977783203125,
+      "source": "cpp/build/libdatalake_face.a",
+      "status": "OK",
+      "cap_mb": 0.6
+    },
+    {
+      "bucket": "Native runtime (TFLite per ABI, stripped)",
+      "size_mb": 2.5,
+      "source": "static estimate",
+      "status": "ESTIMATE",
+      "cap_mb": 2.5
+    },
+    {
+      "bucket": "libsodium (per ABI, stripped)",
+      "size_mb": 0.3,
+      "source": "static estimate",
+      "status": "ESTIMATE",
+      "cap_mb": 0.3
+    },
+    {
+      "bucket": "OpenSSL/BoringSSL (per ABI, stripped)",
+      "size_mb": 0.6,
+      "source": "static estimate",
+      "status": "ESTIMATE",
+      "cap_mb": 0.6
+    },
+    {
+      "bucket": "Plugin facade (Kotlin/Swift compiled)",
+      "size_mb": 0.2,
+      "source": "static estimate",
+      "status": "ESTIMATE",
+      "cap_mb": 0.2
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+% Datalake 3.0 --- system architecture diagram (standalone, vector).
+% Build: pdflatex architecture.tex  -> architecture.pdf
+\documentclass{article}
+\usepackage[paperwidth=48cm,paperheight=34cm,margin=1cm]{geometry}
+\pagestyle{empty}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{xcolor}
+\definecolor{nhaiblue}{HTML}{0B3D6B}
+\definecolor{nhaiteal}{HTML}{0E7C7B}
+\definecolor{nhaigreen}{HTML}{1E9D63}
+\definecolor{lightgray}{HTML}{EEF2F7}
+\definecolor{paleblue}{HTML}{DCE7F2}
+\definecolor{palegreen}{HTML}{DBF0E4}
+\begin{document}
+\begin{tikzpicture}[font=\small,
+  layer/.style={draw=nhaiblue,thick,rounded corners,fill=paleblue,align=center,inner sep=6pt,minimum width=12.6cm,text=nhaiblue},
+  facade/.style={draw=nhaiblue,thick,rounded corners,fill=lightgray,align=center,inner sep=5pt,minimum width=12.6cm},
+  bridge/.style={draw=nhaiteal,thick,rounded corners,fill=white,align=center,inner sep=4pt,minimum width=12.6cm,font=\footnotesize},
+  stage/.style={draw=nhaiteal,thick,rounded corners,fill=white,align=center,inner sep=2pt,minimum height=1cm,minimum width=2cm,font=\footnotesize},
+  aux/.style={draw=nhaiteal,thick,rounded corners,fill=white,align=center,inner sep=4pt,font=\footnotesize},
+  model/.style={draw=nhaigreen,very thick,rounded corners,fill=palegreen,align=center,inner sep=4pt,font=\footnotesize,minimum width=3.7cm,minimum height=1cm},
+  inp/.style={draw=nhaiblue,thick,rounded corners,fill=white,align=center,inner sep=4pt,font=\footnotesize},
+  aws/.style={draw=nhaigreen,very thick,rounded corners,fill=palegreen,align=center,inner sep=5pt,font=\footnotesize,text width=3.4cm},
+  fl/.style={-{Latex[length=2.6mm]},thick,nhaiblue},
+  ]
+  % vertical stack
+  \node[inp] (cam) {Camera --- single JPEG frame};
+  \node[layer, below=4mm of cam] (app) {\textbf{React Native App --- Datalake 3.0}};
+  \node[facade, below=3mm of app] (ts) {\texttt{@nhai/datalake-face} --- TypeScript facade\\[1pt]\textbf{DatalakeFace} API \quad\textbullet\quad \textbf{SyncEngine}};
+  \node[bridge, below=3mm of ts] (br) {Native bridge:\; TurboModule \;\textbullet\; Android (Kotlin + JNI) \;\textbullet\; iOS (Swift + Obj-C++)};
+
+  % pipeline stages
+  \node[stage, below=24mm of br.west, anchor=west, xshift=3mm] (det) {Detect};
+  \node[stage, right=3mm of det] (ql) {Quality\\gate};
+  \node[stage, right=3mm of ql] (al) {Align\\{\scriptsize ArcFace 5-pt}};
+  \node[stage, right=3mm of al] (em) {Embed\\{\scriptsize 512-d}};
+  \node[stage, right=3mm of em] (ma) {Match\\{\scriptsize cosine $\tau{=}0.40$}};
+  \foreach \a/\b in {det/ql,ql/al,al/em,em/ma}{\draw[fl] (\a)--(\b);}
+  % aux row inside core
+  \node[aux, below=5mm of det.south west, anchor=north west, text width=5.7cm] (liv) {\textbf{Liveness:} active challenge (blink / turn / smile) \;+\; passive PAD (MiniFASNet)};
+  \node[aux, right=4mm of liv, text width=5.55cm] (store) {\textbf{Encrypted store} (full build): AES-256-GCM rows, signed gallery bundle, tamper journal};
+
+  % core container (drawn behind)
+  \begin{scope}[on background layer]
+    \node[draw=nhaiblue,very thick,rounded corners,fill=lightgray,inner sep=10pt,
+          fit=(det)(ma)(liv)(store),
+          label={[anchor=north,yshift=14pt,text=nhaiblue,font=\footnotesize\bfseries]north:\;Shared C++ core --- libdatalake\_face\ (ONNX Runtime)\;}] (core) {};
+  \end{scope}
+
+  % models row
+  \node[model, below=16mm of core.south, anchor=north] (m2) {\textbf{MobileFaceNet}\\FP16 \textbullet\ 6.5 MB \textbullet\ 512-d};
+  \node[model, left=6mm of m2] (m1) {\textbf{YuNet}\\detector \textbullet\ 0.22 MB};
+  \node[model, right=6mm of m2] (m3) {\textbf{MiniFASNet}\\passive PAD \textbullet\ 0.25 MB};
+
+  % main flow arrows
+  \draw[fl] (cam)--(app);
+  \draw[fl] (app)--(ts);
+  \draw[fl] (ts)--(br);
+  \draw[fl] (br) -- (core.north);
+  \draw[fl,nhaigreen] (det.south) to[out=-90,in=140] (m1.north);
+  \draw[fl,nhaigreen] (em.south) -- (m2.north);
+  \draw[fl,nhaigreen] (liv.south) to[out=-90,in=40] (m3.north);
+
+  % AWS sink (offline boundary)
+  \node[aws, right=16mm of ts] (aws) {\textbf{AWS Audit Sink}\\{\scriptsize only when online}\\ idempotent on eventId \textbullet\ purge after durable 2xx \textbullet\ quantized scores, no images / embeddings};
+  \draw[fl,nhaigreen,dashed] (ts.east) -- (aws.west) node[midway,above,font=\scriptsize,text=nhaigreen]{sync};
+
+  % caption
+  \node[font=\footnotesize\itshape,text=nhaiblue,anchor=north,align=center] at ([yshift=-7mm]m2.south) {100\% offline runtime --- detection, recognition and liveness require no network.\\ One shared C++ core; identical logic on Android and iOS.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+{
+  "ts": 1779873941,
+  "recognizer_fallback": false,
+  "pad_fallback": true,
+  "results": [
+    {
+      "suite": "indfaces",
+      "error": "no usable pairs"
+    },
+    {
+      "suite": "lfw",
+      "kind": "pairs",
+      "n_pairs": 6000,
+      "skipped": 0,
+      "lfw_accuracy": 0.9873333333333333,
+      "lfw_best_threshold": 0.2201233246646131,
+      "tar_at_far_1e-3": 0.9733333333333334,
+      "thr_at_far_1e-3": 0.2588457763195038,
+      "approx_1e-3": false,
+      "tar_at_far_1e-4": 0.0,
+      "thr_at_far_1e-4": Infinity,
+      "approx_1e-4": true,
+      "tar_at_far_1e-5": 0.0,
+      "thr_at_far_1e-5": Infinity,
+      "approx_1e-5": true,
+      "eer": 0.018833333333333323
+    }
+  ],
+  "failed_bounds": []
+}

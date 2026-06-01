@@ -1,0 +1,12 @@
+{
+  "min_ms": 17.03320792876184,
+  "p50_ms": 18.083583505358547,
+  "p95_ms": 19.545417046174407,
+  "p99_ms": 20.242416998371482,
+  "max_ms": 20.41591703891754,
+  "gallery_size": 5000,
+  "iters": 100,
+  "single_core": true,
+  "snapdragon680_p95_projection_ms": 117.27250227704644,
+  "bound_1000ms_all_pass": true
+}

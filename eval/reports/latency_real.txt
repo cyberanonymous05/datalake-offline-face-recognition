@@ -1,0 +1,9 @@
+Per-stage latency:
+  env_preproc [112 crop, v1.2 path]  median=   1.10 ms  p95=   1.40 ms
+  env_preproc [480x640 legacy]    median=  37.11 ms  p95=  37.55 ms
+  detector.detect_largest         median=   8.05 ms  p95=   9.67 ms
+  assess_quality                  median=   0.11 ms  p95=   0.16 ms
+  align_arcface                   median=   0.08 ms  p95=   0.08 ms
+  recognizer [ONNX (mobilefacenet.onnx)]  median=  26.84 ms  p95=  27.26 ms
+  2d_pad (heuristic)              median=   0.32 ms  p95=   0.35 ms
+  3d_pad (heuristic)              median=   0.41 ms  p95=   0.44 ms
